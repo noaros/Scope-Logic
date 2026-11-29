@@ -1,6 +1,6 @@
 # Scope Logic
 
-> Benchmarked polling, interrupt, and DMA-based ADC acquisition in bare-metal C on an STM32F429 (register-level, no HAL); using logic-analyzer GPIO instrumentation and oscilloscope timing measurements, showed DMA cut CPU load from **100%** to **0%**, reduced sampling jitter from **2.5 µs** to **<5 ns**, and raised max sustained sample rate **12×** to **2.4 MSPS**.
+> Benchmarked polling, interrupt, and DMA-based ADC acquisition on STM32F429 using agent-written register-level C firmware; chose the topic and took all logic-analyzer and oscilloscope measurements, showing DMA cut CPU load from **100%** to **0%**, reduced sampling jitter from **2.5 µs** to **<5 ns**, and raised max sustained sample rate **12×** to **2.4 MSPS**; studied the implementation.
 
 Measured with a 1 kHz, 2 µs background interrupt running. All three figures compare polling with DMA. CPU load is at 100 kHz. The rate goes from 200 kHz to 2.4 MHz, the ADC's own limit (4× over interrupts at 600 kHz). Jitter for DMA is the sample clock's own, measured on the scope. Details in the Step 11–15 summaries.
 
